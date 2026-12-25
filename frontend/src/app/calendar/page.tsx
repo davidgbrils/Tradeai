@@ -99,9 +99,10 @@ export default function CalendarPage() {
   const [minImpact, setMinImpact] = React.useState<string>("LOW");
   const [currencyFilter, setCurrencyFilter] = React.useState<string>("ALL");
   const [search, setSearch] = React.useState("");
-  const [nowMs, setNowMs] = React.useState(() => Date.now());
+  const [nowMs, setNowMs] = React.useState<number | null>(null);
 
   React.useEffect(() => {
+    setNowMs(Date.now());
     const id = window.setInterval(() => setNowMs(Date.now()), 30_000);
     return () => window.clearInterval(id);
   }, []);
@@ -170,14 +171,16 @@ export default function CalendarPage() {
     let nextTs = Infinity;
     for (const ev of events) {
       if (ev.impact === "HIGH") highCount += 1;
-      const b = computeBlackoutState(ev, nowMs);
-      if (b.state === "BLACKOUT_ACTIVE" && ev.impact === "HIGH") {
-        activeBlackouts += 1;
-      }
-      const ts = new Date(ev.timestamp_utc).getTime();
-      if (Number.isFinite(ts) && ts >= nowMs && ts < nextTs) {
-        nextTs = ts;
-        nextEvent = ev;
+      if (nowMs !== null) {
+        const b = computeBlackoutState(ev, nowMs);
+        if (b.state === "BLACKOUT_ACTIVE" && ev.impact === "HIGH") {
+          activeBlackouts += 1;
+        }
+        const ts = new Date(ev.timestamp_utc).getTime();
+        if (Number.isFinite(ts) && ts >= nowMs && ts < nextTs) {
+          nextTs = ts;
+          nextEvent = ev;
+        }
       }
     }
     return { total: events.length, highCount, activeBlackouts, nextEvent };
@@ -412,7 +415,7 @@ export default function CalendarPage() {
             </CardDescription>
           </div>
           <span className="font-mono-num text-[11px] text-[#8fa1bb]">
-            Now: {formatUTC(nowMs, { includeSeconds: false })}
+            Now: {nowMs !== null ? formatUTC(nowMs, { includeSeconds: false }) : "—"}
           </span>
         </CardHeader>
 
@@ -454,7 +457,10 @@ export default function CalendarPage() {
             </TableHeader>
             <TableBody>
               {filtered.map((ev) => {
-                const { state, deltaMin } = computeBlackoutState(ev, nowMs);
+                const { state, deltaMin } =
+                  nowMs !== null
+                    ? computeBlackoutState(ev, nowMs)
+                    : { state: "PASSED" as const, deltaMin: 0 };
                 const isSyntheticRow = ev.source
                   .toUpperCase()
                   .includes("SYNTHETIC");

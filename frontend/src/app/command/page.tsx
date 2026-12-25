@@ -94,7 +94,10 @@ function sanitizeJsonPreview(value: unknown): string {
 
 export default function AICommandPage() {
   const queryClient = useQueryClient();
-  const [sessionId] = React.useState(() => `cmd-${Math.random().toString(36).slice(2, 10)}`);
+  const [sessionId, setSessionId] = React.useState<string>("pending");
+  React.useEffect(() => {
+    setSessionId(`cmd-${Math.random().toString(36).slice(2, 10)}`);
+  }, []);
   const [targetAgentId, setTargetAgentId] = React.useState<string>("M00_ATLAS");
   const [symbolFilter, setSymbolFilter] = React.useState<string>("");
   const [cycleSymbol, setCycleSymbol] = React.useState<string>("EURUSD");

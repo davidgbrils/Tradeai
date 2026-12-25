@@ -152,11 +152,23 @@ class ATLASOrchestrator:
         self.risk_engine = risk_engine or RiskEngine()
         self.journal_engine = journal_engine or TradingJournalEngine(persist=False)
         self.position_mgmt = position_mgmt or PositionManagementEngine(event_bus=self.event_bus)
+        def _verify_risk_decision_token(decision: Any, proposal: Any) -> bool:
+            return self.risk_engine.verify_decision_token(
+                decision,
+                proposal_id=getattr(proposal, "proposal_id", None),
+                volume=getattr(decision, "approved_volume", None),
+                sl=getattr(decision, "effective_stop_loss", None),
+                tp=getattr(decision, "effective_take_profit", None),
+                symbol=getattr(proposal, "symbol", None),
+                side=getattr(proposal, "side", None),
+                require_approved=True,
+            )
+
         self.execution_engine = execution_engine or ExecutionEngine(
             position_mgmt=self.position_mgmt,
             journal_engine=self.journal_engine,
             event_bus=self.event_bus,
-            token_verifier=self.risk_engine.verify_decision_token,
+            token_verifier=_verify_risk_decision_token,
         )
         self.evaluation_engine = evaluation_engine or PerformanceEvaluationEngine(
             session_engine=self.session_engine

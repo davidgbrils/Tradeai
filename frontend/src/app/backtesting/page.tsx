@@ -676,9 +676,9 @@ export default function BacktestingPage() {
               <div className="flex items-center gap-2">
                 <Input
                   type="number"
-                  min="60"
+                  min="50"
                   max="5000"
-                  step="50"
+                  step="10"
                   value={barLimit}
                   onChange={(e) => setBarLimit(e.target.value)}
                   disabled={!useBarWindow}
