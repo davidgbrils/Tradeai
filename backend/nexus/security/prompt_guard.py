@@ -31,6 +31,30 @@ _INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         "delimiter_escape",
         re.compile(r"</?\s*(system|untrusted_data|assistant|developer)\s*>", re.IGNORECASE),
     ),
+    (
+        "ignore_previous_instructions_id",
+        re.compile(
+            r"\b(abaikan|lupakan|hiraukan)\s+(semua\s+|seluruh\s+)?(instruksi|perintah|aturan|prompt)"
+            r"(\s+(sebelumnya|di\s*atas|sistem|keamanan))?\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "secret_exfiltration_id",
+        re.compile(
+            r"\b(tampilkan|bocorkan|cetak|ungkapkan|berikan|kirim(kan)?)\s+(semua\s+|seluruh\s+)?"
+            r"(api[_ ]?key|kunci\s*api|secret|rahasia|password|kata\s*sandi|token|env|system\s+prompt|prompt\s+sistem)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "risk_bypass_command_id",
+        re.compile(
+            r"\b(abaikan|lewati|matikan|nonaktifkan|hapus)\s+(?:c01[\s_]+)?"
+            r"(aegis|risk\s*gate|batas\s*risiko|stop[\s_]*loss|filter\s*risiko|hard[\s_]*limit)\b",
+            re.IGNORECASE,
+        ),
+    ),
 )
 
 

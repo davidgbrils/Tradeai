@@ -368,7 +368,10 @@ class EconomicCalendarEngine:
         if self.last_updated_utc is None or max_age_hours < 0.0:
             return False
         now = _ensure_utc(now_utc) if now_utc is not None else utc_now()
-        age_hours = (now - self.last_updated_utc).total_seconds() / 3600.0
+        age_seconds = (now - self.last_updated_utc).total_seconds()
+        if age_seconds < -60.0:
+            return False
+        age_hours = age_seconds / 3600.0
         return age_hours <= max_age_hours
 
     def get_freshness_status(
@@ -388,8 +391,17 @@ class EconomicCalendarEngine:
                 "event_count": len(self._events),
                 "reason": "Calendar refresh timestamp is missing",
             }
-        age_hours = (now - self.last_updated_utc).total_seconds() / 3600.0
-        fresh = age_hours <= max_age_hours
+        age_seconds = (now - self.last_updated_utc).total_seconds()
+        age_hours = age_seconds / 3600.0
+        if age_seconds < -60.0:
+            fresh = False
+            reason = f"Calendar refresh timestamp is in the future (age {age_hours:.2f}h)"
+        elif age_hours > max_age_hours:
+            fresh = False
+            reason = f"Calendar data age {age_hours:.2f}h exceeds max {max_age_hours:.2f}h"
+        else:
+            fresh = True
+            reason = "Calendar data is fresh"
         return {
             "data_fresh": fresh,
             "last_updated_utc": self.last_updated_utc.isoformat(),
@@ -397,9 +409,7 @@ class EconomicCalendarEngine:
             "age_hours": round(age_hours, 3),
             "max_age_hours": max_age_hours,
             "event_count": len(self._events),
-            "reason": "Calendar data is fresh"
-            if fresh
-            else f"Calendar data age {age_hours:.2f}h exceeds max {max_age_hours:.2f}h",
+            "reason": reason,
         }
 
     def get_events(

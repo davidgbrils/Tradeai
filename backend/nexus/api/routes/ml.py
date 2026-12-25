@@ -42,6 +42,24 @@ class MLCompareRequest(BaseModel):
     model_ids: list[str] = Field(min_length=1)
 
 
+def _serialize_model_entry(entry: Any) -> dict[str, Any]:
+    if isinstance(entry, dict):
+        return dict(entry)
+    if hasattr(entry, "to_dict"):
+        return entry.to_dict()
+    if hasattr(entry, "to_model_record"):
+        return entry.to_model_record().model_dump(mode="json")
+    if hasattr(entry, "model_dump"):
+        return entry.model_dump(mode="json")
+    raise TypeError(f"Unsupported ML model entry type: {type(entry).__name__}")
+
+
+def _entry_model_id(entry: Any) -> str:
+    if isinstance(entry, dict):
+        return str(entry["model_id"])
+    return str(entry.model_id)
+
+
 @router.get("/models")
 def list_ml_models(
     symbol: str | None = Query(default=None),
@@ -52,15 +70,7 @@ def list_ml_models(
         symbol=symbol.upper() if symbol else None,
         timeframe=timeframe.upper() if timeframe else None,
     )
-    results = []
-    for entry in entries:
-        if hasattr(entry, "to_model_record"):
-            results.append(entry.to_model_record().model_dump(mode="json"))
-        elif hasattr(entry, "to_dict"):
-            results.append(entry.to_dict())
-        elif hasattr(entry, "model_dump"):
-            results.append(entry.model_dump(mode="json"))
-    return results
+    return [_serialize_model_entry(entry) for entry in entries]
 
 
 @router.post("/train")
@@ -85,14 +95,15 @@ def train_ml_model(
             hyperparameters=body.hyperparameters or None,
             db_session=db,
         )
+        serialized = _serialize_model_entry(entry)
         runtime.audit.log(
             actor=actor,
             action="ml.model_trained",
             resource_type="ml_model",
-            resource_id=entry.model_id,
+            resource_id=_entry_model_id(entry),
             details={"symbol": sym, "timeframe": body.timeframe.value, "model_type": body.model_type},
         )
-        return entry.to_model_record().model_dump(mode="json")
+        return serialized
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
@@ -110,15 +121,16 @@ def get_ml_drift_overview(
         return {"status": "NO_MODELS", "models_checked": 0, "drift_reports": []}
     reports = []
     for entry in models[:10]:
+        entry_id = _entry_model_id(entry)
         try:
-            meta = runtime.ml_engine.get_model_metadata(entry.model_id)
+            meta = runtime.ml_engine.get_model_metadata(entry_id)
             sym = str(meta.get("symbol") or "EURUSD")
             tf = Timeframe(str(meta.get("timeframe") or "M15"))
             df = runtime.market_data_engine.get_ohlcv(sym, tf, limit=limit, closed_only=True, raise_if_missing=True)
-            rep = runtime.ml_engine.detect_drift(entry.model_id, df, symbol=sym)
-            reports.append({"model_id": entry.model_id, "report": rep.model_dump(mode="json") if hasattr(rep, "model_dump") else rep})
+            rep = runtime.ml_engine.detect_drift(entry_id, df, symbol=sym)
+            reports.append({"model_id": entry_id, "report": rep.model_dump(mode="json") if hasattr(rep, "model_dump") else rep})
         except Exception as exc:
-            reports.append({"model_id": entry.model_id, "error": str(exc)})
+            reports.append({"model_id": entry_id, "error": str(exc)})
     return {"status": "OK", "models_checked": len(reports), "drift_reports": reports}
 
 
@@ -151,8 +163,14 @@ def predict_ml_model(
     limit = body.limit if body else 200
     try:
         df = runtime.market_data_engine.get_ohlcv(sym, tf, limit=limit, closed_only=True, raise_if_missing=True)
-        pred = runtime.ml_engine.predict_with_metadata(model_id, df, symbol=sym)
-        return pred.model_dump(mode="json") if hasattr(pred, "model_dump") else dict(pred)
+        pred_result = runtime.ml_engine.predict_with_metadata(model_id, df, symbol=sym)
+        if isinstance(pred_result, tuple):
+            pred, provenance = pred_result
+            payload = pred.model_dump(mode="json") if hasattr(pred, "model_dump") else dict(pred)
+            if isinstance(provenance, dict):
+                payload["provenance"] = provenance
+            return payload
+        return pred_result.model_dump(mode="json") if hasattr(pred_result, "model_dump") else dict(pred_result)
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
@@ -188,6 +206,7 @@ def promote_ml_model(
     reason = body.reason if body else "operator_promotion"
     try:
         entry = runtime.ml_engine.promote_model(model_id, approved_by=actor, reason=reason, db_session=db)
+        serialized = _serialize_model_entry(entry)
         runtime.audit.log(
             actor=actor,
             action="ml.model_promoted",
@@ -195,7 +214,7 @@ def promote_ml_model(
             resource_id=model_id,
             details={"reason": reason},
         )
-        return entry.to_model_record().model_dump(mode="json")
+        return serialized
     except ModelNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except MLEngineError as exc:

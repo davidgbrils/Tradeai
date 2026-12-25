@@ -502,7 +502,7 @@ def build_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     hour_frac = close_ts.dt.hour.astype("float64") + (
         close_ts.dt.minute.astype("float64") / 60.0
     )
-    dow = close_ts.dt.dayofweek.astype("float64")
+    dow = close_ts.dt.day_of_week.astype("float64")
     feats["hour_sin"] = np.sin(2.0 * np.pi * hour_frac / 24.0)
     feats["hour_cos"] = np.cos(2.0 * np.pi * hour_frac / 24.0)
     feats["dow_sin"] = np.sin(2.0 * np.pi * dow / 7.0)

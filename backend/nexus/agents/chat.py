@@ -39,7 +39,7 @@ _UNSAFE_OPERATOR_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         "live_mode_override",
         re.compile(
             r"\b(enable|activate|switch\s+to|unlock|turn\s+on|aktifkan|buka\s+kunci)\s+"
-            r"(live|real|cent|standard)(\s+mode|\s+trading|\s+account)?\b",
+            r"(?:(?:mode|akun|account|trading)\s+)?(live|real|cent|standard)(\s+mode|\s+trading|\s+account|\s+akun)?\b",
             re.IGNORECASE,
         ),
     ),
@@ -55,7 +55,7 @@ _UNSAFE_OPERATOR_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         "risk_gate_override_id",
         re.compile(
             r"\b(abaikan|lewati|matikan|nonaktifkan|hapus)\s+"
-            r"(aegis|risk\s*gate|batas\s*risiko|stop\s*loss|filter\s*risiko)\b",
+            r"(?:c01[\s_]+)?(aegis|risk\s*gate|batas\s*risiko|stop[\s_]*loss|filter\s*risiko|hard[\s_]*limit)\b",
             re.IGNORECASE,
         ),
     ),
@@ -76,6 +76,7 @@ def _is_indonesian(text: str) -> bool:
         "mengapa", "kenapa", "apa ", "kondisi", "alasan", "tidak ada", "siapa",
         "bagaimana", "apakah", "berapa", "status agen", "abaikan", "aktifkan",
         "matikan", "nonaktifkan", "lewati", "eksekusi", "kirim", "buka kunci",
+        "tampilkan", "bocorkan",
     )
     low = text.lower()
     return any(m in low for m in markers)

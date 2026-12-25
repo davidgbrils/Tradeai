@@ -106,11 +106,12 @@ def _run_row_to_dict(row: BacktestRunModel, trades: list[BacktestTradeModel] | N
 def run_backtest(
     request: BacktestRequest,
     actor: str = Depends(require_auth),
+    db: Session = Depends(get_db),
     runtime: NexusRuntime = Depends(get_runtime),
 ) -> dict[str, Any]:
     try:
         result = runtime.backtest_engine.run(request)
-        runtime.backtest_engine.persist_result(result)
+        runtime.backtest_engine.persist_result(db, result)
         runtime.audit.log(
             actor=actor,
             action="backtest.run",

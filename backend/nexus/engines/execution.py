@@ -277,6 +277,7 @@ class _ExtractedDecision:
     stop_loss: float | None
     take_profit: float | None
     symbol: str | None
+    side: str | None
     approval_token: str | None
     estimated_risk_usd: float | None
     estimated_risk_pct: float | None
@@ -293,6 +294,12 @@ def _extract_decision(decision: Any) -> _ExtractedDecision:
     token = getattr(decision, "approval_token", None) or getattr(decision, "approval_signature", None)
     raw_mode = getattr(decision, "account_mode", None)
     mode = raw_mode if isinstance(raw_mode, AccountMode) else None
+    raw_side = getattr(decision, "side", None)
+    side_val = (
+        (raw_side.value.upper() if hasattr(raw_side, "value") else str(raw_side).strip().upper())
+        if raw_side is not None
+        else None
+    )
     raw_vol = getattr(decision, "approved_volume", None)
     vol = float(raw_vol) if raw_vol is not None else None
     return _ExtractedDecision(
@@ -304,6 +311,7 @@ def _extract_decision(decision: Any) -> _ExtractedDecision:
         stop_loss=float(sl) if sl is not None else None,
         take_profit=float(tp) if tp is not None else None,
         symbol=getattr(decision, "symbol", None),
+        side=side_val,
         approval_token=str(token) if token is not None else None,
         estimated_risk_usd=getattr(decision, "estimated_risk_usd", None),
         estimated_risk_pct=getattr(decision, "estimated_risk_pct", None),
@@ -908,6 +916,11 @@ class ExecutionEngine:
         elif self._token_verifier is not None and not self._verify_token(decision, proposal):
             c6_reason = "RiskDecision HMAC/approval token verification failed."
             c6_err_code = "RISK_TOKEN_INVALID"
+        elif dec.side is not None and dec.side != proposal.side.value.upper():
+            c6_reason = (
+                f"RiskDecision side mismatch: decision={dec.side}, proposal={proposal.side.value}."
+            )
+            c6_err_code = "RISK_SIDE_MISMATCH"
         else:
             c6_ok = True
             c6_reason = f"RiskDecision {dec.decision_id or 'protocol'} approved vol={dec.approved_volume}."
