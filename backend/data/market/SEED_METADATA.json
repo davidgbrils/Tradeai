@@ -1,0 +1,356 @@
+{
+  "data_source": "SYNTHETIC_SEED_DATA",
+  "is_synthetic": true,
+  "warning": "DETERMINISTIC SYNTHETIC SEED DATA ONLY \u2014 NOT LIVE OR HISTORICAL BROKER DATA. Do NOT treat backtest metrics generated on this dataset as evidence of live profitability.",
+  "seed": 42,
+  "generation_cutoff_utc": "2026-12-25T00:00:00+00:00",
+  "generated_at_utc": "2026-12-25T13:59:02.726422+00:00",
+  "symbol_count": 4,
+  "timeframe_count": 6,
+  "dataset_count": 24,
+  "coherence_method": "Generated weekday M1 regime-switching series and resampled upward to M5/M15/H1/H4/D1.",
+  "symbols": {
+    "EURUSD": {
+      "start_price": 1.0845,
+      "digits": 5,
+      "point": 1e-05,
+      "base_spread_points": 10.5
+    },
+    "GBPUSD": {
+      "start_price": 1.2675,
+      "digits": 5,
+      "point": 1e-05,
+      "base_spread_points": 13.5
+    },
+    "USDJPY": {
+      "start_price": 151.35,
+      "digits": 3,
+      "point": 0.001,
+      "base_spread_points": 12.5
+    },
+    "XAUUSD": {
+      "start_price": 2618.5,
+      "digits": 2,
+      "point": 0.01,
+      "base_spread_points": 24.0
+    }
+  },
+  "timeframes": {
+    "M1": {
+      "calendar_days": 5,
+      "delta_minutes": 1
+    },
+    "M5": {
+      "calendar_days": 30,
+      "delta_minutes": 5
+    },
+    "M15": {
+      "calendar_days": 90,
+      "delta_minutes": 15
+    },
+    "H1": {
+      "calendar_days": 180,
+      "delta_minutes": 60
+    },
+    "H4": {
+      "calendar_days": 365,
+      "delta_minutes": 240
+    },
+    "D1": {
+      "calendar_days": 730,
+      "delta_minutes": 1440
+    }
+  },
+  "economic_events_file": "synthetic_economic_events.json",
+  "economic_event_count": 14,
+  "datasets": [
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 5,
+      "row_count": 5760,
+      "first_open_utc": "2026-12-21T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:59:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 207568,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/M1.parquet"
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M5",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 30,
+      "row_count": 6336,
+      "first_open_utc": "2026-11-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:55:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 277682,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/M5.parquet"
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "M15",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 90,
+      "row_count": 6144,
+      "first_open_utc": "2026-09-28T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:45:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 303575,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/M15.parquet"
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "H1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 180,
+      "row_count": 3096,
+      "first_open_utc": "2026-06-29T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 170398,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/H1.parquet"
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "H4",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 365,
+      "row_count": 1566,
+      "first_open_utc": "2025-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T20:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 83738,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/H4.parquet"
+    },
+    {
+      "symbol": "EURUSD",
+      "timeframe": "D1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 730,
+      "row_count": 522,
+      "first_open_utc": "2024-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T00:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 34460,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/EURUSD/D1.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "M1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 5,
+      "row_count": 5760,
+      "first_open_utc": "2026-12-21T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:59:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 238546,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/M1.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "M5",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 30,
+      "row_count": 6336,
+      "first_open_utc": "2026-11-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:55:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 303696,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/M5.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "M15",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 90,
+      "row_count": 6144,
+      "first_open_utc": "2026-09-28T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:45:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 289773,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/M15.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "H1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 180,
+      "row_count": 3096,
+      "first_open_utc": "2026-06-29T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 168164,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/H1.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "H4",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 365,
+      "row_count": 1566,
+      "first_open_utc": "2025-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T20:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 83809,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/H4.parquet"
+    },
+    {
+      "symbol": "GBPUSD",
+      "timeframe": "D1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 730,
+      "row_count": 522,
+      "first_open_utc": "2024-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T00:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 34379,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/GBPUSD/D1.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "M1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 5,
+      "row_count": 5760,
+      "first_open_utc": "2026-12-21T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:59:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 176856,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/M1.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "M5",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 30,
+      "row_count": 6336,
+      "first_open_utc": "2026-11-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:55:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 229125,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/M5.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "M15",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 90,
+      "row_count": 6144,
+      "first_open_utc": "2026-09-28T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:45:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 235212,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/M15.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "H1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 180,
+      "row_count": 3096,
+      "first_open_utc": "2026-06-29T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 130512,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/H1.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "H4",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 365,
+      "row_count": 1566,
+      "first_open_utc": "2025-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T20:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 64585,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/H4.parquet"
+    },
+    {
+      "symbol": "USDJPY",
+      "timeframe": "D1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 730,
+      "row_count": 522,
+      "first_open_utc": "2024-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T00:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 28377,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/USDJPY/D1.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "M1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 5,
+      "row_count": 5760,
+      "first_open_utc": "2026-12-21T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:59:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 210558,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/M1.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "M5",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 30,
+      "row_count": 6336,
+      "first_open_utc": "2026-11-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:55:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 233524,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/M5.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "M15",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 90,
+      "row_count": 6144,
+      "first_open_utc": "2026-09-28T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:45:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 241627,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/M15.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "H1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 180,
+      "row_count": 3096,
+      "first_open_utc": "2026-06-29T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T23:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 130761,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/H1.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "H4",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 365,
+      "row_count": 1566,
+      "first_open_utc": "2025-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T20:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 65466,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/H4.parquet"
+    },
+    {
+      "symbol": "XAUUSD",
+      "timeframe": "D1",
+      "data_source": "SYNTHETIC_SEED_DATA",
+      "calendar_days": 730,
+      "row_count": 522,
+      "first_open_utc": "2024-12-25T00:00:00+00:00",
+      "last_open_utc": "2026-12-24T00:00:00+00:00",
+      "last_close_utc": "2026-12-25T00:00:00+00:00",
+      "size_bytes": 27722,
+      "path": "ohlcv/SYNTHETIC_SEED_DATA/XAUUSD/D1.parquet"
+    }
+  ]
+}
