@@ -1,0 +1,923 @@
+"""Permanent roster of all 31 NEXUS logical runtime agents (M00 ATLAS + 30 specialists)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+from nexus.schemas.agents import AgentDefinition
+from nexus.schemas.common import AgentState, Division
+from nexus.schemas.office import CharacterConfig, OfficeFurniture, OfficeLayout, OfficeRoom
+
+RuntimeKind = Literal["ORCHESTRATOR", "DETERMINISTIC", "LLM_ASSISTED", "HYBRID", "OBSERVER"]
+
+
+@dataclass(frozen=True)
+class RosterEntry:
+    """Immutable metadata record for one permanent NEXUS logical agent."""
+
+    agent_id: str
+    codename: str
+    name: str
+    role: str
+    division: Division
+    desk_id: str
+    default_room: str
+    is_critical: bool
+    uses_llm: bool
+    permissions: tuple[str, ...]
+    model_slot: str | None
+    runtime_kind: RuntimeKind
+    description: str
+    inputs: tuple[str, ...] = ()
+    outputs: tuple[str, ...] = ()
+    seat_x: float = 0.0
+    seat_y: float = 0.0
+    accent_color: str = "#14b8a6"
+    outfit_color: str = "#1e293b"
+    facing: Literal["N", "S", "E", "W"] = "S"
+    metadata: dict[str, object] = field(default_factory=dict)
+
+    @property
+    def can_be_disabled(self) -> bool:
+        return not self.is_critical
+
+    def to_agent_definition(
+        self,
+        *,
+        state: AgentState = AgentState.IDLE,
+        enabled: bool = True,
+        model_id: str | None = None,
+    ) -> AgentDefinition:
+        """Convert roster entry to canonical ``AgentDefinition`` Pydantic contract."""
+        effective_enabled = True if self.is_critical else bool(enabled)
+        return AgentDefinition(
+            agent_id=self.agent_id,
+            display_name=self.name,
+            codename=self.codename,
+            role=self.role,
+            division=self.division,
+            description=self.description,
+            runtime_kind=self.runtime_kind,
+            state=state,
+            enabled=effective_enabled,
+            is_critical=self.is_critical,
+            can_be_disabled=self.can_be_disabled,
+            llm_role=self.model_slot if self.uses_llm else None,
+            model_id=model_id,
+            tools_allowed=list(self.permissions),
+            inputs=list(self.inputs),
+            outputs=list(self.outputs),
+            room_id=self.default_room,
+            seat_id=self.desk_id,
+            avatar_key=f"agent_{self.codename.lower()}",
+        )
+
+    def to_character_config(self) -> CharacterConfig:
+        """Convert roster entry to canonical PixiJS ``CharacterConfig`` contract."""
+        return CharacterConfig(
+            agent_id=self.agent_id,
+            display_name=self.name,
+            codename=self.codename,
+            division=self.division,
+            sprite_key=f"avatar_{self.codename.lower()}",
+            outfit_color=self.outfit_color,
+            accent_color=self.accent_color,
+            home_room_id=self.default_room,
+            home_seat_x=self.seat_x,
+            home_seat_y=self.seat_y,
+            facing=self.facing,
+            metadata={"desk_id": self.desk_id, "is_critical": self.is_critical},
+        )
+
+
+DEFAULT_ROOMS: tuple[OfficeRoom, ...] = (
+    OfficeRoom(
+        room_id="command_room",
+        name="Command Bridge",
+        division=Division.COMMAND,
+        x=680.0,
+        y=60.0,
+        width=560.0,
+        height=240.0,
+        floor_style="obsidian_tile",
+        accent_color="#38bdf8",
+    ),
+    OfficeRoom(
+        room_id="market_intel_room",
+        name="Market Intelligence Floor",
+        division=Division.MARKET_INTELLIGENCE,
+        x=60.0,
+        y=340.0,
+        width=560.0,
+        height=320.0,
+        floor_style="slate_wood",
+        accent_color="#22d3ee",
+    ),
+    OfficeRoom(
+        room_id="strategy_quant_room",
+        name="Strategy & Quant Lab",
+        division=Division.STRATEGY_QUANT,
+        x=660.0,
+        y=340.0,
+        width=600.0,
+        height=320.0,
+        floor_style="slate_grid",
+        accent_color="#a78bfa",
+    ),
+    OfficeRoom(
+        room_id="risk_room",
+        name="Risk Citadel",
+        division=Division.RISK_MANAGEMENT,
+        x=1300.0,
+        y=340.0,
+        width=560.0,
+        height=320.0,
+        floor_style="reinforced_slate",
+        accent_color="#f59e0b",
+    ),
+    OfficeRoom(
+        room_id="execution_room",
+        name="Execution Desk",
+        division=Division.EXECUTION_MONITORING,
+        x=60.0,
+        y=700.0,
+        width=560.0,
+        height=300.0,
+        floor_style="carbon_tile",
+        accent_color="#10b981",
+    ),
+    OfficeRoom(
+        room_id="eval_qa_room",
+        name="Evaluation & QA Suite",
+        division=Division.EVALUATION_QA,
+        x=660.0,
+        y=700.0,
+        width=600.0,
+        height=300.0,
+        floor_style="warm_slate",
+        accent_color="#f472b6",
+    ),
+    OfficeRoom(
+        room_id="meeting_room",
+        name="War Room",
+        division=None,
+        x=1300.0,
+        y=700.0,
+        width=560.0,
+        height=300.0,
+        floor_style="walnut_deck",
+        accent_color="#94a3b8",
+    ),
+)
+
+# Permanent roster: M00 ATLAS + 30 specialized runtime agents across 6 divisions.
+# Selective LLM usage ONLY on: M00_ATLAS, A04_MACRO, A05_PULSE, E02_METRIC, E03_SCRIBE.
+AGENT_ROSTER: tuple[RosterEntry, ...] = (
+    # --- Command (1) ---
+    RosterEntry(
+        agent_id="M00_ATLAS",
+        codename="ATLAS",
+        name="M00 ATLAS",
+        role="Master Runtime Orchestrator",
+        division=Division.COMMAND,
+        desk_id="desk_m00",
+        default_room="command_room",
+        is_critical=True,
+        uses_llm=True,
+        permissions=(
+            "orchestrate.workflow",
+            "agent.dispatch",
+            "meeting.convene",
+            "event.publish",
+            "telemetry.read",
+        ),
+        model_slot="orchestrator",
+        runtime_kind="ORCHESTRATOR",
+        description=(
+            "Master LangGraph orchestrator coordinating all 30 specialist agents. "
+            "Cannot bypass C01 AEGIS, send broker orders directly, or alter risk limits/live mode."
+        ),
+        inputs=("market_request", "workflow_definition", "operator_command"),
+        outputs=("cycle_report", "meeting_summary", "agent_tasks"),
+        seat_x=960.0,
+        seat_y=180.0,
+        accent_color="#38bdf8",
+        outfit_color="#0f172a",
+        facing="S",
+    ),
+    # --- Market Intelligence (8) ---
+    RosterEntry(
+        agent_id="A01_SCOUT",
+        codename="SCOUT",
+        name="A01 SCOUT",
+        role="OHLCV Data & Snapshot Collector",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a01",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("market_data.read", "snapshot.create", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Fetches validated OHLCV candles and builds canonical MarketSnapshot objects.",
+        inputs=("symbol", "timeframe"),
+        outputs=("market_snapshot", "ohlcv_bars"),
+        seat_x=160.0,
+        seat_y=430.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A02_WATCHER",
+        codename="WATCHER",
+        name="A02 WATCHER",
+        role="Freshness, Spread & Volatility Monitor",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a02",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("market_data.read", "freshness.check", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Monitors bar freshness, spread anomalies, and live volatility state.",
+        inputs=("market_snapshot", "ohlcv_bars"),
+        outputs=("freshness_report", "volatility_alert"),
+        seat_x=290.0,
+        seat_y=430.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A03_VECTOR",
+        codename="VECTOR",
+        name="A03 VECTOR",
+        role="Multi-Timeframe Bundle Synchronizer",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a03",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("market_data.read", "mtf.bundle", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Builds strictly causal multi-timeframe OHLCV bundles (M15/H1/H4/D1).",
+        inputs=("symbol", "timeframes"),
+        outputs=("mtf_bundle",),
+        seat_x=420.0,
+        seat_y=430.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A04_MACRO",
+        codename="MACRO",
+        name="A04 MACRO",
+        role="Macro & Fundamental Context Analyst",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a04",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=True,
+        permissions=("calendar.read", "llm.summarize", "event.publish"),
+        model_slot="reasoning",
+        runtime_kind="LLM_ASSISTED",
+        description="Synthesizes macro context and central-bank themes via optional LLM gateway; reports DEGRADED when offline.",
+        inputs=("symbol", "economic_events"),
+        outputs=("macro_brief", "signal_evidence"),
+        seat_x=540.0,
+        seat_y=430.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A05_PULSE",
+        codename="PULSE",
+        name="A05 PULSE",
+        role="News & Sentiment Pulse Analyst",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a05",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=True,
+        permissions=("news.read", "llm.sentiment", "event.publish"),
+        model_slot="sentiment",
+        runtime_kind="LLM_ASSISTED",
+        description="Classifies news/sentiment bias via optional LLM gateway; treats all external text as untrusted data.",
+        inputs=("symbol", "headlines"),
+        outputs=("sentiment_brief", "signal_evidence"),
+        seat_x=160.0,
+        seat_y=560.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A06_CHRONOS",
+        codename="CHRONOS",
+        name="A06 CHRONOS",
+        role="Trading Session & Kill-Zone Analyst",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a06",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("session.read", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Tracks Asia/London/NY sessions, DST shifts, market holidays, kill zones, and Silver Bullet windows.",
+        inputs=("timestamp_utc",),
+        outputs=("session_context", "signal_evidence"),
+        seat_x=290.0,
+        seat_y=560.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A07_SENTINEL",
+        codename="SENTINEL",
+        name="A07 SENTINEL",
+        role="Economic Calendar & Blackout Guard",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a07",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("calendar.read", "blackout.check", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Checks high-impact news blackout windows and economic calendar freshness.",
+        inputs=("symbol", "timestamp_utc"),
+        outputs=("news_filter_result",),
+        seat_x=420.0,
+        seat_y=560.0,
+        accent_color="#22d3ee",
+    ),
+    RosterEntry(
+        agent_id="A08_ORBIT",
+        codename="ORBIT",
+        name="A08 ORBIT",
+        role="Cross-Asset & Correlation Monitor",
+        division=Division.MARKET_INTELLIGENCE,
+        desk_id="desk_a08",
+        default_room="market_intel_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("portfolio.read", "correlation.check", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Maps currency legs and cross-pair correlation groups for exposure awareness.",
+        inputs=("symbol", "open_positions"),
+        outputs=("correlation_context",),
+        seat_x=540.0,
+        seat_y=560.0,
+        accent_color="#22d3ee",
+    ),
+    # --- Strategy & Quant (9) ---
+    RosterEntry(
+        agent_id="B01_GHOST",
+        codename="GHOST",
+        name="B01 GHOST",
+        role="ICT / SMC Concept Specialist",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b01",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("ict_smc.analyze", "strategy.evaluate", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Detects zero-lookahead FVGs, Order Blocks, Breakers, OTE, displacements, and ICT 2022 setups.",
+        inputs=("ohlcv_bars", "session_context"),
+        outputs=("ict_smc_result", "signal_evidence"),
+        seat_x=760.0,
+        seat_y=430.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B02_PHANTOM",
+        codename="PHANTOM",
+        name="B02 PHANTOM",
+        role="Market Structure & Liquidity Specialist",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b02",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("structure.analyze", "liquidity.analyze", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Tracks internal/external BOS, CHoCH, MSS, equal highs/lows, BSL/SSL pools, and sweeps.",
+        inputs=("ohlcv_bars",),
+        outputs=("structure_result", "liquidity_result", "signal_evidence"),
+        seat_x=900.0,
+        seat_y=430.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B03_CANDLE",
+        codename="CANDLE",
+        name="B03 CANDLE",
+        role="Price Action & S/R Analyst",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b03",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("price_action.analyze", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Detects candlestick patterns, S/R zones, flips, and breakout/retest structures.",
+        inputs=("ohlcv_bars",),
+        outputs=("price_action_result", "signal_evidence"),
+        seat_x=1040.0,
+        seat_y=430.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B04_BLAZE",
+        codename="BLAZE",
+        name="B04 BLAZE",
+        role="Trend & Momentum Indicator Analyst",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b04",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("indicators.compute", "strategy.evaluate", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Computes EMA, SMA, RSI, MACD, ADX, ATR, Bollinger Bands, Stochastic, and VWAP signals.",
+        inputs=("ohlcv_bars",),
+        outputs=("indicator_summary", "signal_evidence"),
+        seat_x=1170.0,
+        seat_y=430.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B05_NOVA",
+        codename="NOVA",
+        name="B05 NOVA",
+        role="Volatility & Mean-Reversion Analyst",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b05",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("indicators.compute", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Measures Bollinger bandwidth/extremes, ATR expansion, and mean-reversion pressure.",
+        inputs=("ohlcv_bars", "indicator_summary"),
+        outputs=("mean_reversion_signal", "signal_evidence"),
+        seat_x=740.0,
+        seat_y=560.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B06_HORIZON",
+        codename="HORIZON",
+        name="B06 HORIZON",
+        role="Higher-Timeframe Bias Analyst",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b06",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("mtf.read", "structure.analyze", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Evaluates H4/D1 higher-timeframe trend direction and swing alignment.",
+        inputs=("mtf_bundle",),
+        outputs=("htf_bias", "signal_evidence"),
+        seat_x=860.0,
+        seat_y=560.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B07_REGIME",
+        codename="REGIME",
+        name="B07 REGIME",
+        role="Market Regime Classifier",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b07",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("regime.classify", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Classifies trending, ranging, volatile, or transitional market regimes causally.",
+        inputs=("ohlcv_bars",),
+        outputs=("regime_label",),
+        seat_x=980.0,
+        seat_y=560.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B08_NEURON",
+        codename="NEURON",
+        name="B08 NEURON",
+        role="ML Inference & Drift Specialist",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b08",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("ml.predict", "ml.drift", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Runs leakage-checked local ML models and reports drift; honestly flags absence of active champion model.",
+        inputs=("ohlcv_bars", "symbol", "timeframe"),
+        outputs=("ml_prediction", "signal_evidence"),
+        seat_x=1090.0,
+        seat_y=560.0,
+        accent_color="#a78bfa",
+    ),
+    RosterEntry(
+        agent_id="B09_FUSION",
+        codename="FUSION",
+        name="B09 FUSION",
+        role="Typed Signal Fusion & Proposal Builder",
+        division=Division.STRATEGY_QUANT,
+        desk_id="desk_b09",
+        default_room="strategy_quant_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("signal.fuse", "proposal.create", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Deduplicates correlated factor families and emits typed FusionDecision and TradeProposal objects.",
+        inputs=("signal_evidences", "proposal_params"),
+        outputs=("fusion_decision", "trade_proposal"),
+        seat_x=1200.0,
+        seat_y=560.0,
+        accent_color="#8b5cf6",
+    ),
+    # --- Risk Management (5) ---
+    RosterEntry(
+        agent_id="C01_AEGIS",
+        codename="AEGIS",
+        name="C01 AEGIS",
+        role="Independent Deterministic Risk Gate",
+        division=Division.RISK_MANAGEMENT,
+        desk_id="desk_c01",
+        default_room="risk_room",
+        is_critical=True,
+        uses_llm=False,
+        permissions=("risk.evaluate", "risk.sign", "risk.veto", "kill_switch.activate", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Mandatory 18-check deterministic pre-trade risk gate issuing tamper-evident HMAC approval tokens. Cannot be disabled or bypassed.",
+        inputs=("trade_proposal", "account_info", "symbol_spec", "market_snapshot"),
+        outputs=("signed_risk_decision",),
+        seat_x=1430.0,
+        seat_y=430.0,
+        accent_color="#f59e0b",
+        outfit_color="#78350f",
+    ),
+    RosterEntry(
+        agent_id="C02_SCALE",
+        codename="SCALE",
+        name="C02 SCALE",
+        role="Position Sizing Specialist",
+        division=Division.RISK_MANAGEMENT,
+        desk_id="desk_c02",
+        default_room="risk_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("risk.sizing", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Calculates conservative Decimal lot sizing with step flooring and micro-capital ($15) checks.",
+        inputs=("account_info", "symbol_spec", "entry_price", "stop_loss"),
+        outputs=("position_size_result",),
+        seat_x=1590.0,
+        seat_y=430.0,
+        accent_color="#f59e0b",
+    ),
+    RosterEntry(
+        agent_id="C03_ANCHOR",
+        codename="ANCHOR",
+        name="C03 ANCHOR",
+        role="Stop-Loss / Take-Profit Validator",
+        division=Division.RISK_MANAGEMENT,
+        desk_id="desk_c03",
+        default_room="risk_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("risk.sl_tp", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Validates structural SL/TP geometry, broker stops levels, and net cost-adjusted R:R.",
+        inputs=("trade_proposal", "symbol_spec"),
+        outputs=("sl_tp_validation",),
+        seat_x=1750.0,
+        seat_y=430.0,
+        accent_color="#f59e0b",
+    ),
+    RosterEntry(
+        agent_id="C04_BALANCE",
+        codename="BALANCE",
+        name="C04 BALANCE",
+        role="Portfolio & Anti-Pattern Guard",
+        division=Division.RISK_MANAGEMENT,
+        desk_id="desk_c04",
+        default_room="risk_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("risk.portfolio", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Checks correlation limits, total open risk, and forbids martingale, grid, or averaging-down patterns.",
+        inputs=("trade_proposal", "open_positions"),
+        outputs=("portfolio_check_result",),
+        seat_x=1510.0,
+        seat_y=560.0,
+        accent_color="#f59e0b",
+    ),
+    RosterEntry(
+        agent_id="C05_MARGIN",
+        codename="MARGIN",
+        name="C05 MARGIN",
+        role="Margin & Transaction Cost Auditor",
+        division=Division.RISK_MANAGEMENT,
+        desk_id="desk_c05",
+        default_room="risk_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("risk.margin", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Computes required margin, free-margin buffer, spread, commission, slippage, and swap allowance.",
+        inputs=("account_info", "symbol_spec", "volume"),
+        outputs=("margin_cost_result",),
+        seat_x=1690.0,
+        seat_y=560.0,
+        accent_color="#f59e0b",
+    ),
+    # --- Execution & Monitoring (4) ---
+    RosterEntry(
+        agent_id="D01_STRIKE",
+        codename="STRIKE",
+        name="D01 STRIKE",
+        role="Fail-Closed Sole Order Executor",
+        division=Division.EXECUTION_MONITORING,
+        desk_id="desk_d01",
+        default_room="execution_room",
+        is_critical=True,
+        uses_llm=False,
+        permissions=("execution.submit", "execution.preflight", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Sole authorized sender of broker orders via ExecutionEngine after verifying HMAC-signed AEGIS approval and 11 pre-flight gates.",
+        inputs=("trade_proposal", "signed_risk_decision"),
+        outputs=("execution_report",),
+        seat_x=180.0,
+        seat_y=800.0,
+        accent_color="#10b981",
+        outfit_color="#064e3b",
+    ),
+    RosterEntry(
+        agent_id="D02_RADAR",
+        codename="RADAR",
+        name="D02 RADAR",
+        role="Active Position & Protection Monitor",
+        division=Division.EXECUTION_MONITORING,
+        desk_id="desk_d02",
+        default_room="execution_room",
+        is_critical=True,
+        uses_llm=False,
+        permissions=("position.monitor", "position.protect", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Monitors open positions, enforces SL/TP protection, break-even/trailing stops, and safe recovery even when new entries are paused.",
+        inputs=("broker_positions", "market_ticks"),
+        outputs=("management_actions",),
+        seat_x=340.0,
+        seat_y=800.0,
+        accent_color="#10b981",
+        outfit_color="#064e3b",
+    ),
+    RosterEntry(
+        agent_id="D03_GUARD",
+        codename="GUARD",
+        name="D03 GUARD",
+        role="Operational Lock & Control Watchdog",
+        division=Division.EXECUTION_MONITORING,
+        desk_id="desk_d03",
+        default_room="execution_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("control.read", "mode.check", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Verifies mode locks, pause/stop control flags, and kill-switch state before any execution handoff.",
+        inputs=("account_mode", "control_state"),
+        outputs=("guard_status",),
+        seat_x=220.0,
+        seat_y=920.0,
+        accent_color="#10b981",
+    ),
+    RosterEntry(
+        agent_id="D04_SYNC",
+        codename="SYNC",
+        name="D04 SYNC",
+        role="Broker Reconciliation Coordinator",
+        division=Division.EXECUTION_MONITORING,
+        desk_id="desk_d04",
+        default_room="execution_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("broker.reconcile", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Reconciles internal order/position tracking against broker state and flags drift or orphan fills.",
+        inputs=("broker_positions", "internal_positions"),
+        outputs=("reconciliation_report",),
+        seat_x=420.0,
+        seat_y=920.0,
+        accent_color="#10b981",
+    ),
+    # --- Evaluation & QA (4) ---
+    RosterEntry(
+        agent_id="E01_REPLAY",
+        codename="REPLAY",
+        name="E01 REPLAY",
+        role="Zero-Lookahead Backtest Engineer",
+        division=Division.EVALUATION_QA,
+        desk_id="desk_e01",
+        default_room="eval_qa_room",
+        is_critical=False,
+        uses_llm=False,
+        permissions=("backtest.run", "event.publish"),
+        model_slot=None,
+        runtime_kind="DETERMINISTIC",
+        description="Executes strictly causal event-driven backtests reusing AEGIS risk sizing and realistic cost models.",
+        inputs=("backtest_request",),
+        outputs=("backtest_result",),
+        seat_x=780.0,
+        seat_y=800.0,
+        accent_color="#f472b6",
+    ),
+    RosterEntry(
+        agent_id="E02_METRIC",
+        codename="METRIC",
+        name="E02 METRIC",
+        role="Performance & Diagnostics Analyst",
+        division=Division.EVALUATION_QA,
+        desk_id="desk_e02",
+        default_room="eval_qa_room",
+        is_critical=False,
+        uses_llm=True,
+        permissions=("evaluation.compute", "llm.summarize", "event.publish"),
+        model_slot="evaluation",
+        runtime_kind="HYBRID",
+        description="Computes quantitative evaluation metrics deterministically and optionally drafts narrative diagnostics via LLM gateway.",
+        inputs=("trades", "risk_rejections", "agent_latencies"),
+        outputs=("evaluation_report",),
+        seat_x=960.0,
+        seat_y=800.0,
+        accent_color="#f472b6",
+    ),
+    RosterEntry(
+        agent_id="E03_SCRIBE",
+        codename="SCRIBE",
+        name="E03 SCRIBE",
+        role="Trading Journal & Audit Chronicler",
+        division=Division.EVALUATION_QA,
+        desk_id="desk_e03",
+        default_room="eval_qa_room",
+        is_critical=False,
+        uses_llm=True,
+        permissions=("journal.write", "llm.summarize", "event.publish"),
+        model_slot="fast",
+        runtime_kind="HYBRID",
+        description="Logs structured trade outcomes, rejections, and lessons learned into TradingJournalEngine with optional LLM summary.",
+        inputs=("trade_proposal", "risk_decision", "execution_report"),
+        outputs=("journal_entry",),
+        seat_x=1140.0,
+        seat_y=800.0,
+        accent_color="#f472b6",
+    ),
+    RosterEntry(
+        agent_id="E04_ARGUS",
+        codename="ARGUS",
+        name="E04 ARGUS",
+        role="Runtime Safety & QA Auditor",
+        division=Division.EVALUATION_QA,
+        desk_id="desk_e04",
+        default_room="eval_qa_room",
+        is_critical=True,
+        uses_llm=False,
+        permissions=("qa.audit", "invariant.verify", "event.publish"),
+        model_slot=None,
+        runtime_kind="OBSERVER",
+        description="Audits DB health, safety locks, and runtime cycle invariants (no AEGIS bypass, no unauthorized order send). Cannot be disabled.",
+        inputs=("cycle_context", "runtime_state"),
+        outputs=("qa_report",),
+        seat_x=960.0,
+        seat_y=920.0,
+        accent_color="#fb7185",
+        outfit_color="#881337",
+    ),
+)
+
+_ROSTER_BY_ID: dict[str, RosterEntry] = {entry.agent_id: entry for entry in AGENT_ROSTER}
+_ROSTER_ALIAS_MAP: dict[str, RosterEntry] = {}
+for _entry in AGENT_ROSTER:
+    _prefix = _entry.agent_id.split("_", 1)[0]
+    _ROSTER_ALIAS_MAP[_entry.agent_id.upper()] = _entry
+    _ROSTER_ALIAS_MAP[_entry.codename.upper()] = _entry
+    _ROSTER_ALIAS_MAP[_prefix.upper()] = _entry
+    _ROSTER_ALIAS_MAP[_entry.name.upper()] = _entry
+
+
+def get_roster() -> tuple[RosterEntry, ...]:
+    """Return the immutable permanent roster of all 31 logical agents."""
+    return AGENT_ROSTER
+
+
+def get_roster_entry(agent_id: str) -> RosterEntry:
+    """Lookup a roster entry by full ID (``C01_AEGIS``), prefix (``C01``), or codename (``AEGIS``)."""
+    key = agent_id.strip().upper()
+    entry = _ROSTER_ALIAS_MAP.get(key)
+    if entry is None:
+        raise KeyError(f"Unknown NEXUS agent identifier: {agent_id!r}")
+    return entry
+
+
+def resolve_agent_id(agent_id: str) -> str:
+    """Canonicalize an agent identifier or alias to its permanent ``agent_id``."""
+    return get_roster_entry(agent_id).agent_id
+
+
+def get_agent_definitions() -> list[AgentDefinition]:
+    """Return canonical ``AgentDefinition`` objects for all 31 agents."""
+    return [entry.to_agent_definition() for entry in AGENT_ROSTER]
+
+
+def get_agents_by_division(division: Division) -> list[RosterEntry]:
+    """Return all roster entries belonging to the given division."""
+    return [entry for entry in AGENT_ROSTER if entry.division == division]
+
+
+def get_critical_agents() -> list[RosterEntry]:
+    """Return all safety-critical agents that cannot be disabled."""
+    return [entry for entry in AGENT_ROSTER if entry.is_critical]
+
+
+def get_llm_agents() -> list[RosterEntry]:
+    """Return the selective subset of agents permitted to invoke the optional LLM gateway."""
+    return [entry for entry in AGENT_ROSTER if entry.uses_llm]
+
+
+def get_character_configs() -> list[CharacterConfig]:
+    """Return default PixiJS character placements for all 31 agents."""
+    return [entry.to_character_config() for entry in AGENT_ROSTER]
+
+
+def build_default_office_layout() -> OfficeLayout:
+    """Build the default NEXUS Virtual Office layout matching all 31 roster desks."""
+    furniture: list[OfficeFurniture] = []
+    for entry in AGENT_ROSTER:
+        furniture.append(
+            OfficeFurniture(
+                furniture_id=entry.desk_id,
+                room_id=entry.default_room,
+                furniture_type="desk",
+                x=entry.seat_x - 36.0,
+                y=entry.seat_y - 24.0,
+                width=72.0,
+                height=48.0,
+                metadata={"agent_id": entry.agent_id, "codename": entry.codename},
+            )
+        )
+    furniture.append(
+        OfficeFurniture(
+            furniture_id="war_room_table",
+            room_id="meeting_room",
+            furniture_type="conference_table",
+            x=1440.0,
+            y=800.0,
+            width=280.0,
+            height=110.0,
+            metadata={"purpose": "structured_meetings"},
+        )
+    )
+    waypoints: dict[str, list[float]] = {
+        "command_room": [960.0, 250.0],
+        "market_intel_room": [340.0, 500.0],
+        "strategy_quant_room": [960.0, 500.0],
+        "risk_room": [1580.0, 500.0],
+        "execution_room": [340.0, 850.0],
+        "eval_qa_room": [960.0, 850.0],
+        "meeting_room": [1580.0, 855.0],
+    }
+    return OfficeLayout(
+        layout_id="nexus_hq_v1",
+        name="NEXUS Quant HQ",
+        version=1,
+        canvas_width=1920,
+        canvas_height=1080,
+        tile_size=32,
+        theme="dark_executive",
+        rooms=list(DEFAULT_ROOMS),
+        furniture=furniture,
+        waypoints=waypoints,
+        is_active=True,
+    )
