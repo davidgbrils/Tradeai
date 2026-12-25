@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-nexus-bg: #0b111c;
+  --color-nexus-panel: #111827;
+  --color-nexus-elevated: #172133;
+  --color-nexus-border: #25334a;
+  --color-nexus-teal: #14b8a6;
+  --color-nexus-blue: #3b82f6;
+  --color-nexus-wood: #8b6240;
+  --color-nexus-emerald: #10b981;
+  --color-nexus-amber: #f59e0b;
+  --color-nexus-crimson: #ef4444;
+  --color-nexus-text: #e5edf8;
+  --color-nexus-muted: #8fa1bb;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #0b111c;
+  --bg-panel: #111827;
+  --bg-elevated: #172133;
+  --border-subtle: #25334a;
+  --border-strong: #334663;
+  --accent-teal: #14b8a6;
+  --accent-blue: #3b82f6;
+  --accent-wood: #8b6240;
+  --semantic-emerald: #10b981;
+  --semantic-amber: #f59e0b;
+  --semantic-crimson: #ef4444;
+  --text-primary: #e5edf8;
+  --text-muted: #8fa1bb;
+  --focus-ring: #14b8a6;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Smooth thin institutional scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #25334a;
+    border-radius: 4px;
+    border: 2px solid var(--bg-base);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334663;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #25334a #0b111c;
+  }
+}
+
+/* Tabular numeric utility for prices, PnL, spreads, and risk metrics */
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Surface helpers (flat institutional depth without neon glows) */
+.nexus-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.nexus-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Workflow Editor note: import "@xyflow/react/dist/style.css" directly in workflow client components. */
