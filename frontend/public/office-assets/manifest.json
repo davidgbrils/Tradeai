@@ -1,0 +1,1269 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "nexus-procedural-pixel-studio",
+  "generator_version": "1.0.0",
+  "seed": 2026,
+  "generated_at_utc": "2026-12-25T00:00:00Z",
+  "license": "Proprietary / Project-Original MIT-compatible",
+  "projection": "oblique_2_5d",
+  "tile_size": 32,
+  "grid_width": 40,
+  "grid_height": 28,
+  "sprite_atlas": {
+    "cell_width": 32,
+    "cell_height": 48,
+    "columns": 4,
+    "rows": 15,
+    "width": 128,
+    "height": 720,
+    "total_frames_per_character": 50
+  },
+  "animation_keys": [
+    "idle",
+    "walk_up",
+    "walk_down",
+    "walk_left",
+    "walk_right",
+    "sit",
+    "typing",
+    "reading",
+    "thinking",
+    "analyzing_chart",
+    "communicating",
+    "meeting",
+    "alert",
+    "error",
+    "completed"
+  ],
+  "frame_counts": {
+    "idle": 4,
+    "walk_up": 4,
+    "walk_down": 4,
+    "walk_left": 4,
+    "walk_right": 4,
+    "sit": 2,
+    "typing": 4,
+    "reading": 3,
+    "thinking": 3,
+    "analyzing_chart": 4,
+    "communicating": 4,
+    "meeting": 3,
+    "alert": 2,
+    "error": 2,
+    "completed": 3
+  },
+  "animation_fps": {
+    "idle": 3,
+    "walk_up": 8,
+    "walk_down": 8,
+    "walk_left": 8,
+    "walk_right": 8,
+    "sit": 2,
+    "typing": 8,
+    "reading": 3,
+    "thinking": 3,
+    "analyzing_chart": 5,
+    "communicating": 6,
+    "meeting": 4,
+    "alert": 5,
+    "error": 6,
+    "completed": 5
+  },
+  "animation_loop": {
+    "idle": true,
+    "walk_up": true,
+    "walk_down": true,
+    "walk_left": true,
+    "walk_right": true,
+    "sit": true,
+    "typing": true,
+    "reading": true,
+    "thinking": true,
+    "analyzing_chart": true,
+    "communicating": true,
+    "meeting": true,
+    "alert": true,
+    "error": true,
+    "completed": false
+  },
+  "palette": {
+    "void": "#0b111c",
+    "charcoal": "#111827",
+    "slate": "#1f2c42",
+    "teal": "#14b8a6",
+    "blue": "#3b82f6",
+    "wood": "#8b6240",
+    "amber": "#f59e0b",
+    "emerald": "#10b981",
+    "red": "#dc2626"
+  },
+  "room_ids": [
+    "market_intel",
+    "master_command",
+    "risk_management",
+    "strategy_quant",
+    "ml_lab",
+    "server_room",
+    "execution_desk",
+    "qa_evaluation",
+    "meeting_room",
+    "lounge",
+    "emergency_control"
+  ],
+  "rooms": [
+    {
+      "room_id": "market_intel",
+      "label": "Market Intelligence Room",
+      "backend_room_alias": "market_intel_room",
+      "floor_tile": "floor_trading_grid",
+      "accent_color": "#14b8a6",
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "w": 13,
+        "h": 7
+      }
+    },
+    {
+      "room_id": "master_command",
+      "label": "Master Command Center",
+      "backend_room_alias": "command_room",
+      "floor_tile": "floor_command_marble",
+      "accent_color": "#38bdf8",
+      "bounds": {
+        "x": 15,
+        "y": 1,
+        "w": 11,
+        "h": 7
+      }
+    },
+    {
+      "room_id": "risk_management",
+      "label": "Risk Management Room",
+      "backend_room_alias": "risk_room",
+      "floor_tile": "floor_trading_grid",
+      "accent_color": "#f59e0b",
+      "bounds": {
+        "x": 27,
+        "y": 1,
+        "w": 12,
+        "h": 7
+      }
+    },
+    {
+      "room_id": "strategy_quant",
+      "label": "Strategy & Quant Research Room",
+      "backend_room_alias": "strategy_quant_room",
+      "floor_tile": "floor_trading_grid",
+      "accent_color": "#3b82f6",
+      "bounds": {
+        "x": 1,
+        "y": 12,
+        "w": 14,
+        "h": 6
+      }
+    },
+    {
+      "room_id": "ml_lab",
+      "label": "Machine Learning Lab",
+      "backend_room_alias": "strategy_quant_room",
+      "floor_tile": "floor_lab_clean",
+      "accent_color": "#0ea5e9",
+      "bounds": {
+        "x": 16,
+        "y": 12,
+        "w": 7,
+        "h": 6
+      }
+    },
+    {
+      "room_id": "server_room",
+      "label": "Server Room",
+      "backend_room_alias": null,
+      "floor_tile": "floor_server_raised",
+      "accent_color": "#14b8a6",
+      "bounds": {
+        "x": 24,
+        "y": 12,
+        "w": 5,
+        "h": 6
+      }
+    },
+    {
+      "room_id": "execution_desk",
+      "label": "Execution Desk",
+      "backend_room_alias": "execution_room",
+      "floor_tile": "floor_trading_grid",
+      "accent_color": "#10b981",
+      "bounds": {
+        "x": 30,
+        "y": 12,
+        "w": 9,
+        "h": 6
+      }
+    },
+    {
+      "room_id": "qa_evaluation",
+      "label": "QA & Evaluation Room",
+      "backend_room_alias": "eval_qa_room",
+      "floor_tile": "floor_trading_grid",
+      "accent_color": "#e07a5f",
+      "bounds": {
+        "x": 1,
+        "y": 22,
+        "w": 11,
+        "h": 5
+      }
+    },
+    {
+      "room_id": "meeting_room",
+      "label": "Meeting Room",
+      "backend_room_alias": "meeting_room",
+      "floor_tile": "floor_wood_lounge",
+      "accent_color": "#94a3b8",
+      "bounds": {
+        "x": 13,
+        "y": 22,
+        "w": 9,
+        "h": 5
+      }
+    },
+    {
+      "room_id": "lounge",
+      "label": "Lounge",
+      "backend_room_alias": null,
+      "floor_tile": "floor_wood_lounge",
+      "accent_color": "#d97706",
+      "bounds": {
+        "x": 23,
+        "y": 22,
+        "w": 9,
+        "h": 5
+      }
+    },
+    {
+      "room_id": "emergency_control",
+      "label": "Emergency Control Room",
+      "backend_room_alias": null,
+      "floor_tile": "floor_emergency_steel",
+      "accent_color": "#dc2626",
+      "bounds": {
+        "x": 33,
+        "y": 22,
+        "w": 6,
+        "h": 5
+      }
+    }
+  ],
+  "tilemap": "/office-assets/tilemap.json",
+  "credits": "/office-assets/credits.json",
+  "characters": [
+    {
+      "agent_id": "M00_ATLAS",
+      "codename": "ATLAS",
+      "name": "M00 ATLAS",
+      "division": "COMMAND",
+      "desk_id": "desk_m00",
+      "room_id": "master_command",
+      "backend_default_room": "command_room",
+      "is_critical": true,
+      "uses_llm": true,
+      "sprite_sheet": "/office-assets/characters/M00_ATLAS.png",
+      "sprite_metadata": "/office-assets/characters/M00_ATLAS.json",
+      "avatar": "/office-assets/avatars/M00_ATLAS.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#38bdf8",
+      "roster_accent_color": "#38bdf8",
+      "accessories": [
+        "badge",
+        "headset",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "A01_SCOUT",
+      "codename": "SCOUT",
+      "name": "A01 SCOUT",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a01",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A01_SCOUT.png",
+      "sprite_metadata": "/office-assets/characters/A01_SCOUT.json",
+      "avatar": "/office-assets/avatars/A01_SCOUT.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "A02_WATCHER",
+      "codename": "WATCHER",
+      "name": "A02 WATCHER",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a02",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A02_WATCHER.png",
+      "sprite_metadata": "/office-assets/characters/A02_WATCHER.json",
+      "avatar": "/office-assets/avatars/A02_WATCHER.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "A03_VECTOR",
+      "codename": "VECTOR",
+      "name": "A03 VECTOR",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a03",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A03_VECTOR.png",
+      "sprite_metadata": "/office-assets/characters/A03_VECTOR.json",
+      "avatar": "/office-assets/avatars/A03_VECTOR.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "A04_MACRO",
+      "codename": "MACRO",
+      "name": "A04 MACRO",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a04",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": true,
+      "sprite_sheet": "/office-assets/characters/A04_MACRO.png",
+      "sprite_metadata": "/office-assets/characters/A04_MACRO.json",
+      "avatar": "/office-assets/avatars/A04_MACRO.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "headset",
+        "glasses",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "A05_PULSE",
+      "codename": "PULSE",
+      "name": "A05 PULSE",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a05",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": true,
+      "sprite_sheet": "/office-assets/characters/A05_PULSE.png",
+      "sprite_metadata": "/office-assets/characters/A05_PULSE.json",
+      "avatar": "/office-assets/avatars/A05_PULSE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "headset",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "A06_CHRONOS",
+      "codename": "CHRONOS",
+      "name": "A06 CHRONOS",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a06",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A06_CHRONOS.png",
+      "sprite_metadata": "/office-assets/characters/A06_CHRONOS.json",
+      "avatar": "/office-assets/avatars/A06_CHRONOS.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "badge",
+        "headset",
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "A07_SENTINEL",
+      "codename": "SENTINEL",
+      "name": "A07 SENTINEL",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a07",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A07_SENTINEL.png",
+      "sprite_metadata": "/office-assets/characters/A07_SENTINEL.json",
+      "avatar": "/office-assets/avatars/A07_SENTINEL.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "glasses",
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "A08_ORBIT",
+      "codename": "ORBIT",
+      "name": "A08 ORBIT",
+      "division": "MARKET_INTELLIGENCE",
+      "desk_id": "desk_a08",
+      "room_id": "market_intel",
+      "backend_default_room": "market_intel_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/A08_ORBIT.png",
+      "sprite_metadata": "/office-assets/characters/A08_ORBIT.json",
+      "avatar": "/office-assets/avatars/A08_ORBIT.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#14b8a6",
+      "roster_accent_color": "#22d3ee",
+      "accessories": [
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "B01_GHOST",
+      "codename": "GHOST",
+      "name": "B01 GHOST",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b01",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B01_GHOST.png",
+      "sprite_metadata": "/office-assets/characters/B01_GHOST.json",
+      "avatar": "/office-assets/avatars/B01_GHOST.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "hoodie",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "badge",
+        "glasses",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "B02_PHANTOM",
+      "codename": "PHANTOM",
+      "name": "B02 PHANTOM",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b02",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B02_PHANTOM.png",
+      "sprite_metadata": "/office-assets/characters/B02_PHANTOM.json",
+      "avatar": "/office-assets/avatars/B02_PHANTOM.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "glasses",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "B03_CANDLE",
+      "codename": "CANDLE",
+      "name": "B03 CANDLE",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b03",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B03_CANDLE.png",
+      "sprite_metadata": "/office-assets/characters/B03_CANDLE.json",
+      "avatar": "/office-assets/avatars/B03_CANDLE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "badge",
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "B04_BLAZE",
+      "codename": "BLAZE",
+      "name": "B04 BLAZE",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b04",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B04_BLAZE.png",
+      "sprite_metadata": "/office-assets/characters/B04_BLAZE.json",
+      "avatar": "/office-assets/avatars/B04_BLAZE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "hoodie",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "glasses",
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "B05_NOVA",
+      "codename": "NOVA",
+      "name": "B05 NOVA",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b05",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B05_NOVA.png",
+      "sprite_metadata": "/office-assets/characters/B05_NOVA.json",
+      "avatar": "/office-assets/avatars/B05_NOVA.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "lab_coat",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "B06_HORIZON",
+      "codename": "HORIZON",
+      "name": "B06 HORIZON",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b06",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B06_HORIZON.png",
+      "sprite_metadata": "/office-assets/characters/B06_HORIZON.json",
+      "avatar": "/office-assets/avatars/B06_HORIZON.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "badge",
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "B07_REGIME",
+      "codename": "REGIME",
+      "name": "B07 REGIME",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b07",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B07_REGIME.png",
+      "sprite_metadata": "/office-assets/characters/B07_REGIME.json",
+      "avatar": "/office-assets/avatars/B07_REGIME.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#3b82f6",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "badge"
+      ]
+    },
+    {
+      "agent_id": "B08_NEURON",
+      "codename": "NEURON",
+      "name": "B08 NEURON",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b08",
+      "room_id": "ml_lab",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B08_NEURON.png",
+      "sprite_metadata": "/office-assets/characters/B08_NEURON.json",
+      "avatar": "/office-assets/avatars/B08_NEURON.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "lab_coat",
+      "accent_color": "#0ea5e9",
+      "roster_accent_color": "#a78bfa",
+      "accessories": [
+        "glasses",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "B09_FUSION",
+      "codename": "FUSION",
+      "name": "B09 FUSION",
+      "division": "STRATEGY_QUANT",
+      "desk_id": "desk_b09",
+      "room_id": "strategy_quant",
+      "backend_default_room": "strategy_quant_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/B09_FUSION.png",
+      "sprite_metadata": "/office-assets/characters/B09_FUSION.json",
+      "avatar": "/office-assets/avatars/B09_FUSION.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "lab_coat",
+      "accent_color": "#2563eb",
+      "roster_accent_color": "#8b5cf6",
+      "accessories": [
+        "glasses",
+        "tablet",
+        "badge"
+      ]
+    },
+    {
+      "agent_id": "C01_AEGIS",
+      "codename": "AEGIS",
+      "name": "C01 AEGIS",
+      "division": "RISK_MANAGEMENT",
+      "desk_id": "desk_c01",
+      "room_id": "risk_management",
+      "backend_default_room": "risk_room",
+      "is_critical": true,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/C01_AEGIS.png",
+      "sprite_metadata": "/office-assets/characters/C01_AEGIS.json",
+      "avatar": "/office-assets/avatars/C01_AEGIS.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#f59e0b",
+      "roster_accent_color": "#f59e0b",
+      "accessories": [
+        "badge",
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "C02_SCALE",
+      "codename": "SCALE",
+      "name": "C02 SCALE",
+      "division": "RISK_MANAGEMENT",
+      "desk_id": "desk_c02",
+      "room_id": "risk_management",
+      "backend_default_room": "risk_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/C02_SCALE.png",
+      "sprite_metadata": "/office-assets/characters/C02_SCALE.json",
+      "avatar": "/office-assets/avatars/C02_SCALE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#f59e0b",
+      "roster_accent_color": "#f59e0b",
+      "accessories": [
+        "glasses",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "C03_ANCHOR",
+      "codename": "ANCHOR",
+      "name": "C03 ANCHOR",
+      "division": "RISK_MANAGEMENT",
+      "desk_id": "desk_c03",
+      "room_id": "risk_management",
+      "backend_default_room": "risk_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/C03_ANCHOR.png",
+      "sprite_metadata": "/office-assets/characters/C03_ANCHOR.json",
+      "avatar": "/office-assets/avatars/C03_ANCHOR.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#f59e0b",
+      "roster_accent_color": "#f59e0b",
+      "accessories": [
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "C04_BALANCE",
+      "codename": "BALANCE",
+      "name": "C04 BALANCE",
+      "division": "RISK_MANAGEMENT",
+      "desk_id": "desk_c04",
+      "room_id": "risk_management",
+      "backend_default_room": "risk_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/C04_BALANCE.png",
+      "sprite_metadata": "/office-assets/characters/C04_BALANCE.json",
+      "avatar": "/office-assets/avatars/C04_BALANCE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#f59e0b",
+      "roster_accent_color": "#f59e0b",
+      "accessories": [
+        "badge"
+      ]
+    },
+    {
+      "agent_id": "C05_MARGIN",
+      "codename": "MARGIN",
+      "name": "C05 MARGIN",
+      "division": "RISK_MANAGEMENT",
+      "desk_id": "desk_c05",
+      "room_id": "risk_management",
+      "backend_default_room": "risk_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/C05_MARGIN.png",
+      "sprite_metadata": "/office-assets/characters/C05_MARGIN.json",
+      "avatar": "/office-assets/avatars/C05_MARGIN.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#f59e0b",
+      "roster_accent_color": "#f59e0b",
+      "accessories": [
+        "glasses",
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "D01_STRIKE",
+      "codename": "STRIKE",
+      "name": "D01 STRIKE",
+      "division": "EXECUTION_MONITORING",
+      "desk_id": "desk_d01",
+      "room_id": "execution_desk",
+      "backend_default_room": "execution_room",
+      "is_critical": true,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/D01_STRIKE.png",
+      "sprite_metadata": "/office-assets/characters/D01_STRIKE.json",
+      "avatar": "/office-assets/avatars/D01_STRIKE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "hoodie",
+      "accent_color": "#10b981",
+      "roster_accent_color": "#10b981",
+      "accessories": [
+        "headset",
+        "badge"
+      ]
+    },
+    {
+      "agent_id": "D02_RADAR",
+      "codename": "RADAR",
+      "name": "D02 RADAR",
+      "division": "EXECUTION_MONITORING",
+      "desk_id": "desk_d02",
+      "room_id": "execution_desk",
+      "backend_default_room": "execution_room",
+      "is_critical": true,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/D02_RADAR.png",
+      "sprite_metadata": "/office-assets/characters/D02_RADAR.json",
+      "avatar": "/office-assets/avatars/D02_RADAR.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "hoodie",
+      "accent_color": "#34d399",
+      "roster_accent_color": "#10b981",
+      "accessories": [
+        "headset",
+        "badge",
+        "glasses"
+      ]
+    },
+    {
+      "agent_id": "D03_GUARD",
+      "codename": "GUARD",
+      "name": "D03 GUARD",
+      "division": "EXECUTION_MONITORING",
+      "desk_id": "desk_d03",
+      "room_id": "execution_desk",
+      "backend_default_room": "execution_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/D03_GUARD.png",
+      "sprite_metadata": "/office-assets/characters/D03_GUARD.json",
+      "avatar": "/office-assets/avatars/D03_GUARD.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#10b981",
+      "roster_accent_color": "#10b981",
+      "accessories": [
+        "badge",
+        "headset"
+      ]
+    },
+    {
+      "agent_id": "D04_SYNC",
+      "codename": "SYNC",
+      "name": "D04 SYNC",
+      "division": "EXECUTION_MONITORING",
+      "desk_id": "desk_d04",
+      "room_id": "execution_desk",
+      "backend_default_room": "execution_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/D04_SYNC.png",
+      "sprite_metadata": "/office-assets/characters/D04_SYNC.json",
+      "avatar": "/office-assets/avatars/D04_SYNC.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "vest",
+      "accent_color": "#10b981",
+      "roster_accent_color": "#10b981",
+      "accessories": [
+        "headset"
+      ]
+    },
+    {
+      "agent_id": "E01_REPLAY",
+      "codename": "REPLAY",
+      "name": "E01 REPLAY",
+      "division": "EVALUATION_QA",
+      "desk_id": "desk_e01",
+      "room_id": "qa_evaluation",
+      "backend_default_room": "eval_qa_room",
+      "is_critical": false,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/E01_REPLAY.png",
+      "sprite_metadata": "/office-assets/characters/E01_REPLAY.json",
+      "avatar": "/office-assets/avatars/E01_REPLAY.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#e07a5f",
+      "roster_accent_color": "#f472b6",
+      "accessories": [
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "E02_METRIC",
+      "codename": "METRIC",
+      "name": "E02 METRIC",
+      "division": "EVALUATION_QA",
+      "desk_id": "desk_e02",
+      "room_id": "qa_evaluation",
+      "backend_default_room": "eval_qa_room",
+      "is_critical": false,
+      "uses_llm": true,
+      "sprite_sheet": "/office-assets/characters/E02_METRIC.png",
+      "sprite_metadata": "/office-assets/characters/E02_METRIC.json",
+      "avatar": "/office-assets/avatars/E02_METRIC.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "shirt",
+      "accent_color": "#e07a5f",
+      "roster_accent_color": "#f472b6",
+      "accessories": [
+        "badge",
+        "tablet"
+      ]
+    },
+    {
+      "agent_id": "E03_SCRIBE",
+      "codename": "SCRIBE",
+      "name": "E03 SCRIBE",
+      "division": "EVALUATION_QA",
+      "desk_id": "desk_e03",
+      "room_id": "qa_evaluation",
+      "backend_default_room": "eval_qa_room",
+      "is_critical": false,
+      "uses_llm": true,
+      "sprite_sheet": "/office-assets/characters/E03_SCRIBE.png",
+      "sprite_metadata": "/office-assets/characters/E03_SCRIBE.json",
+      "avatar": "/office-assets/avatars/E03_SCRIBE.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "hoodie",
+      "accent_color": "#e07a5f",
+      "roster_accent_color": "#f472b6",
+      "accessories": [
+        "glasses",
+        "clipboard"
+      ]
+    },
+    {
+      "agent_id": "E04_ARGUS",
+      "codename": "ARGUS",
+      "name": "E04 ARGUS",
+      "division": "EVALUATION_QA",
+      "desk_id": "desk_e04",
+      "room_id": "qa_evaluation",
+      "backend_default_room": "eval_qa_room",
+      "is_critical": true,
+      "uses_llm": false,
+      "sprite_sheet": "/office-assets/characters/E04_ARGUS.png",
+      "sprite_metadata": "/office-assets/characters/E04_ARGUS.json",
+      "avatar": "/office-assets/avatars/E04_ARGUS.png",
+      "sheet_width": 128,
+      "sheet_height": 720,
+      "cell_width": 32,
+      "cell_height": 48,
+      "avatar_width": 48,
+      "avatar_height": 48,
+      "clothing": "blazer",
+      "accent_color": "#fb7185",
+      "roster_accent_color": "#fb7185",
+      "accessories": [
+        "glasses",
+        "badge",
+        "clipboard"
+      ]
+    }
+  ],
+  "tiles": {
+    "floor_command_inlay": {
+      "path": "/office-assets/tiles/floor_command_inlay.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_command_marble": {
+      "path": "/office-assets/tiles/floor_command_marble.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_corridor_slate": {
+      "path": "/office-assets/tiles/floor_corridor_slate.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_emergency_steel": {
+      "path": "/office-assets/tiles/floor_emergency_steel.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_hazard_border": {
+      "path": "/office-assets/tiles/floor_hazard_border.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_lab_clean": {
+      "path": "/office-assets/tiles/floor_lab_clean.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_server_raised": {
+      "path": "/office-assets/tiles/floor_server_raised.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_trading_grid": {
+      "path": "/office-assets/tiles/floor_trading_grid.png",
+      "width": 32,
+      "height": 32
+    },
+    "floor_wood_lounge": {
+      "path": "/office-assets/tiles/floor_wood_lounge.png",
+      "width": 32,
+      "height": 32
+    },
+    "wall_corner": {
+      "path": "/office-assets/tiles/wall_corner.png",
+      "width": 32,
+      "height": 32
+    },
+    "wall_doorway": {
+      "path": "/office-assets/tiles/wall_doorway.png",
+      "width": 32,
+      "height": 32
+    },
+    "wall_glass_frame": {
+      "path": "/office-assets/tiles/wall_glass_frame.png",
+      "width": 32,
+      "height": 32
+    },
+    "wall_solid": {
+      "path": "/office-assets/tiles/wall_solid.png",
+      "width": 32,
+      "height": 32
+    },
+    "wall_top": {
+      "path": "/office-assets/tiles/wall_top.png",
+      "width": 32,
+      "height": 32
+    }
+  },
+  "furniture": {
+    "coffee_table": {
+      "path": "/office-assets/furniture/coffee_table.png",
+      "width": 64,
+      "height": 36
+    },
+    "command_desk": {
+      "path": "/office-assets/furniture/command_desk.png",
+      "width": 96,
+      "height": 56
+    },
+    "conference_table": {
+      "path": "/office-assets/furniture/conference_table.png",
+      "width": 128,
+      "height": 48
+    },
+    "dual_monitor_desk": {
+      "path": "/office-assets/furniture/dual_monitor_desk.png",
+      "width": 64,
+      "height": 48
+    },
+    "emergency_console": {
+      "path": "/office-assets/furniture/emergency_console.png",
+      "width": 128,
+      "height": 48
+    },
+    "floor_lamp": {
+      "path": "/office-assets/furniture/floor_lamp.png",
+      "width": 32,
+      "height": 48
+    },
+    "glass_partition": {
+      "path": "/office-assets/furniture/glass_partition.png",
+      "width": 32,
+      "height": 48
+    },
+    "lounge_sofa": {
+      "path": "/office-assets/furniture/lounge_sofa.png",
+      "width": 96,
+      "height": 48
+    },
+    "office_chair": {
+      "path": "/office-assets/furniture/office_chair.png",
+      "width": 32,
+      "height": 36
+    },
+    "potted_plant": {
+      "path": "/office-assets/furniture/potted_plant.png",
+      "width": 32,
+      "height": 48
+    },
+    "server_rack": {
+      "path": "/office-assets/furniture/server_rack.png",
+      "width": 32,
+      "height": 64
+    },
+    "training_rack": {
+      "path": "/office-assets/furniture/training_rack.png",
+      "width": 32,
+      "height": 64
+    },
+    "wall_chart_display": {
+      "path": "/office-assets/furniture/wall_chart_display.png",
+      "width": 96,
+      "height": 32
+    },
+    "whiteboard": {
+      "path": "/office-assets/furniture/whiteboard.png",
+      "width": 64,
+      "height": 32
+    },
+    "workstation_desk": {
+      "path": "/office-assets/furniture/workstation_desk.png",
+      "width": 64,
+      "height": 48
+    }
+  },
+  "counts": {
+    "character_sheets": 31,
+    "character_metadata_jsons": 31,
+    "avatars": 31,
+    "tiles": 14,
+    "furniture": 15,
+    "rooms": 11,
+    "desks": 31,
+    "meeting_seats": 8,
+    "png_files": 91,
+    "json_files": 34
+  },
+  "total_assets": 125,
+  "reachability_check": {
+    "origin": [
+      20,
+      9
+    ],
+    "total_walkable_tiles": 703,
+    "reachable_tiles": 703,
+    "reachable_desks": 31,
+    "reachable_meeting_seats": 8,
+    "reachable_rooms": 11
+  }
+}

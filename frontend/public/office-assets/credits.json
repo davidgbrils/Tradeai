@@ -1,0 +1,14 @@
+{
+  "project": "NEXUS AI Quantitative Trading Terminal",
+  "license": "Proprietary / Project-Original MIT-compatible",
+  "generator": "nexus-procedural-pixel-studio",
+  "generator_version": "1.0.0",
+  "seed": 2026,
+  "generated_at_utc": "2026-12-25T00:00:00Z",
+  "third_party_assets_used": false,
+  "external_downloads": [],
+  "copyright_holders": [
+    "NEXUS Project Contributors"
+  ],
+  "notes": "100% original procedural pixel-art assets generated locally by scripts/generate_office_assets.py using Pillow. Zero copyrighted sprites, zero external texture downloads, zero unlicensed font bitmaps."
+}
