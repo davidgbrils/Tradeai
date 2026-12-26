@@ -1007,7 +1007,7 @@ export function TradingChart({
         <div ref={containerRef} className="h-full w-full" />
 
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0b111c]/80 backdrop-blur-[1px]">
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#0b111c]/80 backdrop-blur-[1px]">
             <div className="rounded-md border border-[#25334a] bg-[#111827] px-4 py-2 text-xs text-[#8fa1bb]">
               Loading {symbol} {timeframe} market series…
             </div>
@@ -1015,7 +1015,7 @@ export function TradingChart({
         )}
 
         {showEmpty && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0b111c]/95 px-6 text-center">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0b111c]/95 px-6 text-center">
             <WifiOff
               className="mb-2.5 h-6 w-6 text-[#8fa1bb]"
               aria-hidden="true"

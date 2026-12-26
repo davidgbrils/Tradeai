@@ -600,7 +600,11 @@ export default function BacktestingPage() {
                 disabled={strategies.length === 0}
               >
                 {strategies.length === 0 ? (
-                  <option value="">Loading strategies...</option>
+                  <option value="">
+                    {strategiesQuery.isError
+                      ? "Strategies unavailable (backend offline)"
+                      : "Loading strategies..."}
+                  </option>
                 ) : (
                   strategies.map((s) => (
                     <option key={s.strategy_id} value={s.strategy_id}>

@@ -562,7 +562,8 @@ export default function OverviewPage() {
             <div>
               <CardTitle>Equity Snapshot & Curve ({activeMode})</CardTitle>
               <CardDescription>
-                Persisted account snapshots from `/api/v1/analytics/equity-curve`
+                Persisted account snapshots from{" "}
+                <code className="font-mono text-[#c5d4ea]">/api/v1/analytics/equity-curve</code>
               </CardDescription>
             </div>
             <div className="font-mono-num flex items-center gap-3 text-[11px] text-[#8fa1bb]">
@@ -701,7 +702,9 @@ export default function OverviewPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
             <div>
               <CardTitle>Market Watch (M15)</CardTitle>
-              <CardDescription>Live `/scanner/market` snapshot</CardDescription>
+              <CardDescription>
+                Live <code className="font-mono text-[#c5d4ea]">/scanner/market</code> snapshot
+              </CardDescription>
             </div>
             <Link
               href="/scanner/market"
@@ -913,7 +916,8 @@ export default function OverviewPage() {
             <div>
               <CardTitle>Recent EventEnvelope Stream</CardTitle>
               <CardDescription>
-                Live WebSocket feed merged with `/api/v1/health/events`
+                Live WebSocket feed merged with{" "}
+                <code className="font-mono text-[#c5d4ea]">/api/v1/health/events</code>
               </CardDescription>
             </div>
             <Link
